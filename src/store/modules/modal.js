@@ -1,8 +1,8 @@
 export default {
     
-    state: {
+    state: () => ({
         modal: false,
-    },
+    }),
     
     getters: {
         getModal: function (state) {

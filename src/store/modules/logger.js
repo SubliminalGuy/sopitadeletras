@@ -1,10 +1,10 @@
 export default {
     
-    state: {
+    state: () => ({
         isLogging: false,
         collectedKeys: [],
         fundstueckCount: 0
-    },
+    }),
     
     getters: {
         getLoggerStatus: function (state) {

@@ -15,6 +15,11 @@ npm run serve
 npm run build
 ```
 
+### Runs unit tests (Jest + Vue Test Utils)
+```
+npm run test:unit
+```
+
 ### Lints and fixes files
 ```
 npm run lint
