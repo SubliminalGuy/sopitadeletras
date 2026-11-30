@@ -40,4 +40,32 @@ describe('App.vue', () => {
     await wrapper.find('.teacher-close').trigger('click')
     expect(wrapper.find('.teacher-overlay').exists()).toBe(false)
   })
+
+  describe('found-words counter', () => {
+    const counter = wrapper => wrapper.find('.found-counter').text()
+
+    it('starts at 0 of all default words', () => {
+      const wrapper = mount(App, { localVue, store: createStore() })
+      expect(counter(wrapper)).toBe('Habéis encontrado 0 de 8 palabras')
+    })
+
+    it('updates when a word is found and resets to 0', async () => {
+      const store = createStore()
+      const wrapper = mount(App, { localVue, store })
+      store.commit('updateFundstueckCount', 'x')
+      await wrapper.vm.$nextTick()
+      expect(counter(wrapper)).toContain('1 de 8')
+      store.commit('deleteFundstueckCount')
+      await wrapper.vm.$nextTick()
+      expect(counter(wrapper)).toContain('0 de 8')
+    })
+
+    it('follows the number of words in a custom puzzle', async () => {
+      const store = createStore()
+      const wrapper = mount(App, { localVue, store })
+      store.commit('updatePalabras', Array.from({ length: 5 }, (_, i) => ({ solucion: [`${i}`, `${i + 1}`] })))
+      await wrapper.vm.$nextTick()
+      expect(counter(wrapper)).toContain('0 de 5')
+    })
+  })
 })

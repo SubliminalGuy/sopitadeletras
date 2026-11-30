@@ -17,6 +17,7 @@ describe('logger store module', () => {
     expect(other.getters.getLoggerStatus).toBe(false)
     expect(other.getters.getCollectedKeys).toEqual([])
     expect(other.getters.getFundstueckCount).toBe(0)
+    expect(other.getters.getFoundWordIds).toEqual([])
   })
 
   it('starts and stops logging', () => {
@@ -42,5 +43,24 @@ describe('logger store module', () => {
     expect(store.getters.getFundstueckCount).toBe(2)
     store.dispatch('deleteFundstueckCount')
     expect(store.getters.getFundstueckCount).toBe(0)
+  })
+
+  it('counts the same word id only once', () => {
+    store.dispatch('updateFundstueckCount', 'a')
+    store.dispatch('updateFundstueckCount', 'a')
+    expect(store.getters.getFundstueckCount).toBe(1)
+    expect(store.getters.getFoundWordIds).toEqual(['a'])
+    store.dispatch('updateFundstueckCount', 'b')
+    expect(store.getters.getFundstueckCount).toBe(2)
+    expect(store.getters.getFoundWordIds).toEqual(['a', 'b'])
+  })
+
+  it('resetting clears the found word ids so words can be found again', () => {
+    store.dispatch('updateFundstueckCount', 'a')
+    store.dispatch('deleteFundstueckCount')
+    expect(store.getters.getFundstueckCount).toBe(0)
+    expect(store.getters.getFoundWordIds).toEqual([])
+    store.dispatch('updateFundstueckCount', 'a')
+    expect(store.getters.getFundstueckCount).toBe(1)
   })
 })

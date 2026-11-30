@@ -3,7 +3,8 @@ export default {
     state: () => ({
         isLogging: false,
         collectedKeys: [],
-        fundstueckCount: 0
+        fundstueckCount: 0,
+        foundWordIds: []
     }),
     
     getters: {
@@ -16,6 +17,9 @@ export default {
         },
         getFundstueckCount: function (state) {
             return state.fundstueckCount
+        },
+        getFoundWordIds: function (state) {
+            return state.foundWordIds
         }
     },
     
@@ -32,11 +36,17 @@ export default {
         emptyArray: function (state) {
             state.collectedKeys.length = 0
         },
-        updateFundstueckCount: function (state) {
+        // `id` identifies the found word; a word that was already found is not counted again
+        updateFundstueckCount: function (state, id) {
+            if (id !== undefined) {
+                if (state.foundWordIds.includes(id)) return
+                state.foundWordIds.push(id)
+            }
             state.fundstueckCount = state.fundstueckCount + 1
         },
         deleteFundstueckCount: function (state) {
             state.fundstueckCount = 0
+            state.foundWordIds = []
         }
     },
     
@@ -53,8 +63,8 @@ export default {
         emptyArray: function(context) {
             context.commit('emptyArray')
         },
-        updateFundstueckCount: function(context) {
-            context.commit('updateFundstueckCount')
+        updateFundstueckCount: function(context, id) {
+            context.commit('updateFundstueckCount', id)
         },
         deleteFundstueckCount: function(context) {
             context.commit('deleteFundstueckCount')

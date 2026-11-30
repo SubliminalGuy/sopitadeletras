@@ -86,6 +86,34 @@ describe('LetterShow.vue', () => {
     expect(store.dispatch).toHaveBeenCalledWith('showModal')
   })
 
+  it('counts a word found twice only once', async () => {
+    const store = setup()
+    await click(store, 0)
+    await click(store, 2)
+    await click(store, 0)
+    await click(store, 2)
+    expect(store.getters.getFundstueckCount).toBe(1)
+    expect(store.getters.getFoundWordIds).toEqual(['0-2'])
+    expect(store.getters.getLoggerStatus).toBe(false)
+    expect(store.getters.getCollectedKeys).toEqual([])
+  })
+
+  it('only shows the success modal when all distinct words are found', async () => {
+    const store = setup()
+    await click(store, 0)
+    await click(store, 2)
+    await click(store, 0)
+    await click(store, 2)
+    expect(store.getters.getFundstueckCount).toBe(1)
+    expect(store.getters.getModal).toBe(false)
+    expect(store.dispatch).not.toHaveBeenCalledWith('showModal')
+
+    await click(store, 12)
+    await click(store, 36)
+    expect(store.getters.getFundstueckCount).toBe(2)
+    expect(store.getters.getModal).toBe(true)
+  })
+
   it('reacts to touchstart the same way as mousedown', async () => {
     const store = setup()
     await mountLetter(store, 0).trigger('touchstart')
