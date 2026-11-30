@@ -18,6 +18,7 @@
           <span class="word-chip">Verde</span>
         </template>
       </div>
+      <p class="found-counter">Habéis encontrado {{ getFundstueckCount }} de {{ getPalabrasCount }} palabras</p>
       <p class="explain">Marcad las palabras haciendo clic primero en la primera letra y luego en la última.</p>
       <p class="explain">Si lo habéis encontrado, el color de la palabra cambiará.</p>
     </div>
@@ -62,7 +63,9 @@ export default {
     ...mapGetters([
       'getAlphabet',
       'getTeacherLoggedIn',
-      'getCustomWords'
+      'getCustomWords',
+      'getFundstueckCount',
+      'getPalabrasCount'
     ]),
     isTeacherMode() {
       return this.getTeacherLoggedIn && this.getCustomWords.length > 0;

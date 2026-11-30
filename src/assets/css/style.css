@@ -60,6 +60,13 @@ p {
     line-height: 1.6;
 }
 
+.found-counter {
+    font-family: space_monoregular;
+    font-size: 0.8rem;
+    color: var(--accent-light);
+    margin: 0 auto 0.75rem;
+}
+
 h1 {
     font-family: space_monoregular;
     font-size: clamp(0.65rem, 3.2vw, 1.1rem);
@@ -394,6 +401,7 @@ h2 {
     .word-chip { font-size: 1rem; padding: 6px 16px; }
     .searchcolors { padding: 1rem; }
     .explain { font-size: 0.9rem; }
+    .found-counter { font-size: 0.9rem; }
 }
 
 /* DESKTOP */
@@ -437,6 +445,11 @@ h2 {
     .headline {
         font-size: 0.9rem;
         margin-bottom: 14px;
+    }
+
+    .found-counter {
+        font-size: 1rem;
+        text-align: left;
     }
 
     .letter-container {
