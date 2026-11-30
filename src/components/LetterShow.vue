@@ -29,6 +29,7 @@ export default {
         'getLoggerStatus',
         'getCollectedKeys',
         'getFundstueckCount',
+        'getFoundWordIds',
         'getAlphabet',
         'getPalabras',
         'getPalabrasCount'
@@ -47,8 +48,9 @@ export default {
         this.$store.dispatch('stopLogging')
         //console.log("Collected Keys", this.getCollectedKeys)
         let fundstueck = this.getPalabras.find(item => this.arrayEquals(item.solucion, this.getCollectedKeys))
-        if(fundstueck) {
-          this.$store.dispatch('updateFundstueckCount')
+        // A word that was already found is ignored, so it is not counted twice
+        if(fundstueck && !this.getFoundWordIds.includes(this.wordId(fundstueck))) {
+          this.$store.dispatch('updateFundstueckCount', this.wordId(fundstueck))
             //console.log("Fundstück Count", this.getFundstueckCount)
           let alteredDataArray = this.getAlphabet.map(item => {
             if (fundstueck.fields.includes(item.key.toString())) {
@@ -74,6 +76,10 @@ export default {
         //console.log("Is Empty!", this.getCollectedKeys)
       }
     },     
+    // Start and end keys are unique per word in a grid, so they identify it
+    wordId(word) {
+      return word.solucion.join('-')
+    },
     arrayEquals(a, b) {
       return Array.isArray(a) &&
       Array.isArray(b) &&
