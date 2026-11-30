@@ -2,10 +2,10 @@ const TEACHER_USERNAME = 'teresa'
 const TEACHER_PASSWORD = 'teresa'
 
 export default {
-    state: {
+    state: () => ({
         isLoggedIn: false,
         customWords: []
-    },
+    }),
     getters: {
         getTeacherLoggedIn: state => state.isLoggedIn,
         getCustomWords: state => state.customWords
